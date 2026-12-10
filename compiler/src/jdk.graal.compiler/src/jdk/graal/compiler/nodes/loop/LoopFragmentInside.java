@@ -349,21 +349,23 @@ public class LoopFragmentInside extends LoopFragment {
      * that is, whether {@code newLimit = limit - opaque} would go past the minimum or maximum value
      * in the counted loop's signed or unsigned ordering.
      *
-     * <p>Partial unrolling uses the accumulated {@code opaque} stride to compute
+     * <p>
+     * Partial unrolling uses the accumulated {@code opaque} stride to compute
      * {@code newLimit = limit - opaque}. If that arithmetic would wrap, the caller selects the
-     * directional extremum for the same ordering instead of
-     * {@code newLimit}:
+     * directional extremum for the same ordering instead of {@code newLimit}:
      *
      * <pre>{@code
      * LogicNode overflowCheck = partialUnrollOverflowCheck(limit, newLimit, counted);
      * return ConditionalNode.create(overflowCheck, extremum, newLimit, NodeView.DEFAULT);
      * }</pre>
      *
-     * <p>For an ascending loop, {@code opaque} is positive, so {@code newLimit} must be less than
+     * <p>
+     * For an ascending loop, {@code opaque} is positive, so {@code newLimit} must be less than
      * {@code limit}. If {@code newLimit} is greater than {@code limit} according to the loop's
      * ordering, the subtraction went past the minimum value.
      *
-     * <p>For a descending loop, {@code opaque} is negative, so {@code newLimit} must be greater than
+     * <p>
+     * For a descending loop, {@code opaque} is negative, so {@code newLimit} must be greater than
      * {@code limit}. If {@code newLimit} is less than {@code limit} according to the loop's
      * ordering, the subtraction went past the maximum value.
      */
